@@ -1,11 +1,48 @@
 
 # Setup JDK and Gradle
 
-이 페이지에서는 **Custom Composite Action** 내에서 JDK와 Gradle을 설정하는 세부적인 과정에 대해 설명합니다. 각각의 설정이 왜 필요한지, 어떤 결과를 얻을 수 있는지까지 상세히 다룹니다.
+이 페이지에서는 **Custom Composite Action** 내에서 JDK와 Gradle을 설정하는 세부적인 과정과 전체 로직에 대해 설명합니다. 각각의 설정이 왜 필요한지, 어떤 결과를 얻을 수 있는지까지 상세히 다룹니다.
 
 ---
 
-## 1. JDK 설정 (Setup Java)
+## 1. 전체 로직 (Composite Action)
+
+```yaml
+name: "Setup JDK and Gradle"
+description: "Sets up JDK and Gradle with validation and caching."
+
+inputs:
+  java-version:
+    description: "Java version to use. Default is 17."
+    default: "17"
+
+runs:
+  using: "composite"
+  steps:
+    # 1. 최신 JDK 설정
+    - name: Set up JDK ${{ inputs.java-version }}
+      uses: actions/setup-java@v4.4.0
+      with:
+        distribution: temurin
+        java-version: ${{ inputs.java-version }}
+
+    # 2. Gradle 캐시 유효성 검사 및 정리 포함한 Gradle 설정
+    - name: Setup Gradle with Wrapper Validation and Cache Cleanup
+      uses: gradle/actions/setup-gradle@v3
+      with:
+        validate-wrappers: true
+        gradle-home-cache-cleanup: true
+
+    # 3. Gradle 속성 설정
+    - name: Configure CI Gradle Properties
+      run: |
+        mkdir -p ~/.gradle
+        cp .github/ci-gradle.properties ~/.gradle/gradle.properties
+```
+
+---
+
+## 2. JDK 설정 (Setup Java)
 
 첫 번째 단계에서는 **JDK(Java Development Kit)**를 설치합니다. JDK는 Java 프로젝트를 빌드하고 실행하는 데 필요한 필수 도구로, CI 환경에서 올바르게 설정되어야 합니다. 이 단계에서는 `setup-java@v4.4.0` 액션을 사용하여 JDK를 설치합니다.
 
@@ -18,8 +55,6 @@
 ```
 
 ### 세부 설명:
-- **`name: Set up JDK ${{ inputs.java-version }}`**: 이 단계의 이름을 설정합니다. `${{ inputs.java-version }}`는 사용자 입력값에 따라 JDK 버전을 동적으로 설정할 수 있도록 합니다. 기본값은 Java 17입니다.
-  
 - **`uses: actions/setup-java@v4.4.0`**: GitHub에서 제공하는 `setup-java` 액션을 사용하여 JDK를 설치합니다. 이 액션은 다양한 배포판과 버전의 JDK를 설치할 수 있습니다.
 
 - **`with:`**: 이 액션에 전달할 설정값입니다.
@@ -31,7 +66,7 @@ JDK는 Java 애플리케이션을 빌드하고 실행하는 데 필수적입니�
 
 ---
 
-## 2. Gradle 설정 (Setup Gradle)
+## 3. Gradle 설정 (Setup Gradle)
 
 두 번째 단계에서는 **Gradle**을 설정합니다. Gradle은 Java 및 Android 프로젝트에서 널리 사용되는 빌드 도구로, 빌드 프로세스를 자동화하고 효율적으로 관리할 수 있습니다. 이 단계에서는 `setup-gradle@v3` 액션을 사용하여 Gradle 환경을 설정하고, 캐시를 사용하여 빌드 성능을 최적화합니다.
 
@@ -44,8 +79,6 @@ JDK는 Java 애플리케이션을 빌드하고 실행하는 데 필수적입니�
 ```
 
 ### 세부 설명:
-- **`name: Setup Gradle with Wrapper Validation and Cache Cleanup`**: 이 단계의 이름을 지정합니다. Gradle을 설정하고, Gradle Wrapper의 유효성을 검증하며, 캐시를 정리하여 빌드 속도를 최적화합니다.
-  
 - **`uses: gradle/actions/setup-gradle@v3`**: `setup-gradle` 액션을 사용하여 Gradle 환경을 설정합니다.
 
 - **`with:`**: 이 액션에 전달할 설정값입니다.
@@ -57,11 +90,11 @@ Gradle 설정은 빌드 프로세스를 자동화하고 효율적으로 수행�
 
 ---
 
-## 3. Gradle 속성 설정 (CI용)
+## 4. Gradle 속성 설정 (CI용)
 
 세 번째 단계에서는 **CI 환경에 맞춘 Gradle 속성**을 설정합니다. 이 단계는 Gradle의 속성 파일을 복사하여 CI 환경에 최적화된 설정을 적용하는 과정입니다.
 
-```bash
+```yaml
 - name: Configure CI Gradle Properties
   shell: bash
   run: |
@@ -70,10 +103,6 @@ Gradle 설정은 빌드 프로세스를 자동화하고 효율적으로 수행�
 ```
 
 ### 세부 설명:
-- **`name: Configure CI Gradle Properties`**: 이 단계의 이름입니다. Gradle 속성 파일을 설정하여 CI 환경에서의 빌드 성능을 최적화합니다.
-  
-- **`shell: bash`**: 명령어는 `bash` 셸에서 실행됩니다. CI 환경에서는 대부분의 셸 명령어를 사용하여 시스템 명령을 실행할 수 있습니다.
-
 - **`run: |`**: 여러 줄의 명령어를 실행할 때 사용하는 구문입니다.
   - **`mkdir -p ~/.gradle`**: `~/.gradle` 디렉터리를 생성합니다. `-p` 옵션은 디렉터리가 이미 존재하는 경우에도 오류를 발생시키지 않도록 합니다.
   - **`cp .github/ci-gradle.properties ~/.gradle/gradle.properties`**: 프로젝트의 `.github/ci-gradle.properties` 파일을 CI 환경에서 사용할 수 있도록 Gradle 디렉터리로 복사합니다. 이 파일에는 빌드 성능을 최적화하는 데 필요한 설정 값들이 정의되어 있습니다.
