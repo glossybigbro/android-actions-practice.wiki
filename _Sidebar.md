@@ -5,5 +5,5 @@
 - [Action](Action)
   - [Setup JDK and Gradle](Setup-JDK-and-Gradle)
 - [Workflow](Workflow)
-- [최적화](최적화)
+- [Optimization](Optimization)
 - [이슈 및 해결 방법](이슈-및-해결-방법)
