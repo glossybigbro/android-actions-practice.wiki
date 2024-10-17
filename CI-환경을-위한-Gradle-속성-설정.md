@@ -1,5 +1,4 @@
-
-## CI 환경을 위한 Gradle 속성 설정
+---
 
 이 설정들은 **Setup JDK and Gradle** 액션의 일부로, CI 빌드 파이프라인에서 사용됩니다. 
 
