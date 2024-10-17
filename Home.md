@@ -11,8 +11,8 @@
 
 - **[Action](./Action)**: GitHub Actions에서 Action을 설정하고 사용하는 방법을 다룹니다.
 - **[Workflow](./Workflow)**: GitHub Actions의 Workflow 설정과 실행 방법을 설명합니다.
-- **[최적화](./최적화)**: 빌드를 효율적으로 최적화하는 방법에 대해 다룹니다.
-- **[이슈 및 해결 방법](./이슈-및-해결-방법)**: GitHub Actions를 사용하면서 발생한 문제와 해결 방법을 기록한 섹션입니다.
+- **[Optimization](./Optimization)**: 빌드를 효율적으로 최적화하는 방법에 대해 다룹니다.
+- **[Issues and Solutions](./Issues-and-Solutions)**: GitHub Actions를 사용하면서 발생한 문제와 해결 방법을 기록한 섹션입니다.
 
 ---
 
