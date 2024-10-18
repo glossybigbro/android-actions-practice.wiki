@@ -7,3 +7,4 @@
 - [Workflow](Workflow)
 - [Optimization](Optimization)
 - [Issues and Solutions](Issues-and-Solutions)
+- [Integrations](Integrations)
