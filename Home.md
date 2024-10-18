@@ -9,10 +9,11 @@
 
 ## Wiki 구성
 
-- **[Action](./Action)**: GitHub Actions에서 Action을 설정하고 사용하는 방법을 다룹니다.
-- **[Workflow](./Workflow)**: GitHub Actions의 Workflow 설정과 실행 방법을 설명합니다.
-- **[Optimization](./Optimization)**: 빌드를 효율적으로 최적화하는 방법에 대해 다룹니다.
-- **[Issues and Solutions](./Issues-and-Solutions)**: GitHub Actions를 사용하면서 발생한 문제와 해결 방법을 기록한 섹션입니다.
+- **[Action](./Action)**: GitHub Actions에서 다양한 액션을 설정하고 사용하는 방법을 정리한 섹션입니다.
+- **[Workflow](./Workflow)**: GitHub Actions의 워크플로우 설정 및 실행 방법을 설명한 섹션입니다.
+- **[Optimization](./Optimization)**: 빌드 성능 최적화를 위한 방법을 학습하고 기록한 섹션입니다.
+- **[Issues and Solutions](./Issues-and-Solutions)**: GitHub Actions 사용 중 발생한 문제들과 그 해결 과정을 정리한 섹션입니다.
+- **[Integrations](./Integrations)**: GitHub Actions를 Slack, Jira 등 외부 플랫폼과 연동한 경험을 기록한 섹션입니다.
 
 ---
 
