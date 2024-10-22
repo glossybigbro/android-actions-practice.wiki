@@ -1,5 +1,3 @@
-# Custom Sidebar
-
 ## Pages
 - [Home](Home)
 - [Action](Action)
