@@ -1,4 +1,4 @@
-## Pages
+# Pages
 - [Home](Home)
 - [Action](Action)
   - [Setup JDK and Gradle](Setup-JDK-and-Gradle)
