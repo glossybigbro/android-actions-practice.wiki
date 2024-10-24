@@ -177,7 +177,7 @@ zip_apks:
 
 ---
 
-#### 3.1 릴리즈 APK 다운로드 (Download Release APK)
+### 3.1 릴리즈 APK 다운로드 (Download Release APK)
 ```yaml
 - name: Download release apk
   uses: actions/download-artifact@v4
@@ -191,7 +191,7 @@ zip_apks:
 
 ---
 
-#### 3.2 디버그 APK 다운로드 (Download Debug APK)
+### 3.2 디버그 APK 다운로드 (Download Debug APK)
 ```yaml
 - name: Download debug apk
   uses: actions/download-artifact@v4
@@ -205,7 +205,7 @@ zip_apks:
 
 ---
 
-#### 3.3 ZIP 파일 해제 (Unzip All Downloaded APKs)
+### 3.3 ZIP 파일 해제 (Unzip All Downloaded APKs)
 ```yaml
 - name: Unzip all downloaded apks
   run: |
@@ -219,7 +219,7 @@ zip_apks:
 
 ---
 
-#### 3.4 APK 파일을 ZIP으로 다시 압축 (Create ZIP from APKs)
+### 3.4 APK 파일을 ZIP으로 다시 압축 (Create ZIP from APKs)
 ```yaml
 - name: Create zip from apks
   run: |
@@ -245,7 +245,7 @@ zip_apks:
 
 ---
 
-#### 3.5 ZIP 파일 업로드 (Upload All APK ZIP to GitHub Artifact)
+### 3.5 ZIP 파일 업로드 (Upload All APK ZIP to GitHub Artifact)
 ```yaml
 - name: Upload all APK zip to GitHub artifact
   uses: actions/upload-artifact@v4
