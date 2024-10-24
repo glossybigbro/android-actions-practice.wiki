@@ -6,7 +6,7 @@
 
 ---
 
-## 1. 전체 로직 (Composite Action)
+## 전체 로직
 
 ```yaml
 name: "Setup jdk and gradle"
@@ -44,7 +44,7 @@ runs:
 
 ---
 
-## 2. JDK 설정 (Setup Java)
+## 1. JDK 설정 (Setup Java)
 
 첫 번째 단계에서는 **JDK**를 자동으로 설정해요. JDK는 Java 프로젝트를 빌드하고 실행할 때 필수 도구라서, CI 환경에서도 정확히 설정해야 해요. 여기서는 `setup-java@v4.4.0` 액션을 사용해 JDK를 설치해요.
 
@@ -63,7 +63,7 @@ runs:
 
 ---
 
-## 3. Gradle 설정 (Setup Gradle)
+## 2. Gradle 설정 (Setup Gradle)
 
 두 번째 단계에서는 **Gradle**을 설정해요. Gradle은 Java와 Android 프로젝트에서 빌드 도구로 자주 쓰여서, 설정을 통해 빌드 프로세스를 자동화할 수 있어요. 여기서는 `setup-gradle@v3` 액션을 사용해 Gradle 환경을 설정하고, 캐시도 관리해요.
 
@@ -82,7 +82,7 @@ runs:
 
 ---
 
-## 4. Gradle 속성 설정 (CI 환경)
+## 3. Gradle 속성 설정 (CI 환경)
 
 세 번째 단계에서는 **CI 환경에 맞는 Gradle 속성**을 설정해요. 이 속성 파일을 CI 환경에서 사용하도록 복사해요.
 
