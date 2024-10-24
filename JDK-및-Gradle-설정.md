@@ -1,4 +1,4 @@
-# Setup JDK and Gradle
+# JDK 및 Gradle 설정
 
 ***Custom Composite Action***을 사용해 JDK와 Gradle을 설정하는 방법을 정리했어요. 
 
