@@ -56,7 +56,7 @@ runs:
     java-version: ${{ inputs.java-version }}
 ```
 
-### 설명:
+**설명**:
 - **`actions/setup-java@v4.4.0`**: GitHub에서 제공하는 JDK 설정 액션이에요. 다양한 버전과 배포판을 지원해요.
 - **`distribution: temurin`**: 안정적이고 많이 사용되는 Temurin 배포판을 선택했어요.
 - **`java-version: ${{ inputs.java-version }}`**: JDK 버전을 설정하는 옵션이에요. 기본값은 17이지만 필요에 따라 다른 버전으로 설정할 수 있어요.
@@ -75,7 +75,7 @@ runs:
     gradle-home-cache-cleanup: true
 ```
 
-### 설명:
+**설명**:
 - **`gradle/actions/setup-gradle@v3`**: Gradle 설정을 자동화하는 액션이에요.
 - **`validate-wrappers: true`**: Gradle Wrapper가 제대로 설정되어 있는지 확인해요.
 - **`gradle-home-cache-cleanup: true`**: Gradle 캐시를 정리해 불필요한 캐시가 쌓이는 걸 방지해요.
@@ -94,7 +94,7 @@ runs:
     cp .github/ci-gradle.properties ~/.gradle/gradle.properties
 ```
 
-### 설명:
+**설명**:
 - **`shell: bash`**: 명령어가 Bash 셸에서 실행되도록 명시해요. Composite Action에서는 기본적으로 셸을 자동으로 지정하지 않아서, 명확히 `bash`를 지정해야 해요. 특히, 여러 줄의 명령어를 실행할 때 일관된 실행 환경을 보장해줘요.
 - **`mkdir -p ~/.gradle`**: Gradle 설정 파일을 저장할 디렉토리를 만들어줘요.
 - **`cp .github/ci-gradle.properties ~/.gradle/gradle.properties`**: CI 환경에서도 Gradle 설정 파일을 사용하도록 복사해요.
