@@ -14,6 +14,7 @@
 - **[Optimization](./Optimization)**: 빌드 성능 최적화를 위한 방법을 학습하고 기록한 섹션입니다.
 - **[Issues and Solutions](./Issues-and-Solutions)**: GitHub Actions 사용 중 발생한 문제들과 그 해결 과정을 정리한 섹션입니다.
 - **[Integrations](./Integrations)**: GitHub Actions를 Slack, Jira 등 외부 플랫폼과 연동한 경험을 기록한 섹션입니다.
+- **[Tips and Tricks](Tips-and-Tricks)**: GitHub Actions를 더 효율적으로 사용하기 위한 팁과 트릭을 모아 놓은 섹션입니다.
 
 ---
 
