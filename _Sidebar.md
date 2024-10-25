@@ -1,7 +1,7 @@
 # Pages
 - ### [Home](Home)
 - ### [Action](Action)
-  - ### [Setup JDK and Gradle](Setup-JDK-and-Gradle)
+  - ### [JDK 및 Gradle 설정](JDK-및-Gradle-설정)
 - ### [Workflow](Workflow)
 - ### [Optimization](Optimization)
 - ### [Issues and Solutions](Issues-and-Solutions)
