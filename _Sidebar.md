@@ -7,3 +7,5 @@
 - ### [Optimization](Optimization)
 - ### [Issues and Solutions](Issues-and-Solutions)
 - ### [Integrations](Integrations)
+- ### [Tips and Tricks](Tips-and-Tricks)
+  - ### [Permissions 설정](Permissions-설정)
