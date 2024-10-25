@@ -6,7 +6,7 @@
 
 ## 1. Actions
 
-### 1.1. Setup JDK and Gradle
+### 1.1. JDK 및 Gradle 설정
 
 이 Action은 **JDK와 Gradle**을 자동으로 설정해요. 빌드가 더 빠르고 안정적으로 실행될 수 있도록 설정해둔 내용이에요.
 
