@@ -57,6 +57,7 @@ jobs:
 
 **설명**:
 - **./.github/actions/setup-java**: 이 커스텀 액션은 안드로이드 빌드를 위한 Java(JDK) 환경을 설정합니다. Gradle 빌드에 필수적인 Java 버전이 설정되며, JDK 관련 문제를 방지할 수 있습니다.
+- **추가 설명**: 이 설정에 대한 자세한 로직과 내용은 [JDK 및 Gradle 설정](https://github.com/glossybigbro/android-actions-practice/wiki/JDK-%EB%B0%8F-Gradle-%EC%84%A4%EC%A0%95) 페이지에서 확인할 수 있습니다.
 
 ---
 
@@ -71,7 +72,7 @@ jobs:
 
 ---
 
-### 2.4 APK 파일 경로 확인 및 저장 (Retrieve APK Paths)
+## 2.4 APK 파일 경로 확인 및 저장 (Retrieve APK Paths)
 ```yaml
 - name: Retrieve apk paths
   id: apk
@@ -90,9 +91,10 @@ jobs:
 ```
 
 **설명**:
-- **BUILD_MODE**: 현재 빌드가 Release인지 Debug인지를 확인해 `BUILD_MODE` 변수에 저장합니다. 이를 통해 이후 스텝에서 빌드 타입에 맞는 APK 파일을 처리할 수 있습니다.
-- **find**: `find` 명령어로 APK 파일을 검색합니다. 빌드된 파일이 있는 디렉터리에서 `BUILD_MODE`에 따라 Release 또는 Debug APK 파일을 찾아 경로를 저장합니다.
-- **echo**: 찾은 APK 파일 경로를 출력하고 `GITHUB_OUTPUT`에 저장하여 이후 스텝에서 사용할 수 있도록 설정합니다.
+- **BUILD_MODE**: 현재 빌드가 Release인지 Debug인지를 확인하여 `BUILD_MODE` 변수에 저장합니다. 이 변수를 통해 후속 작업에서 빌드 타입에 따라 다른 처리를 할 수 있습니다.
+- **find**: `find` 명령어로 APK 파일을 검색합니다. `BUILD_MODE`에 따라 Release 또는 Debug APK 파일을 찾아 `APK_FILES` 변수에 저장합니다.
+- **if [ -z "$APK_FILES" ]**: APK 파일이 없을 경우 오류 메시지를 출력하고 스크립트를 종료합니다.
+- **echo**: 찾은 APK 파일 경로를 출력하고 `GITHUB_OUTPUT`에 저장하여 후속 스텝에서 참조할 수 있도록 설정합니다.
 
 ---
 
@@ -109,9 +111,9 @@ jobs:
 ```
 
 **설명**:
-- **DATE**: 현재 날짜와 시간을 `YYYYMMDD-hhmmssAM/PM` 형식으로 설정해 `DATE` 변수에 저장합니다.
-- **ARTIFACT_NAME**: 빌드 모드(Release/Debug)와 날짜 정보를 포함한 고유한 ZIP 파일 이름을 생성합니다. `ARTIFACT_NAME`은 이후 ZIP 파일을 업로드할 때 사용됩니다.
-- **echo**: 아티팩트 이름을 환경 변수(`GITHUB_ENV`)와 출력 변수(`GITHUB_OUTPUT`)에 저장하여 다른 스텝에서도 참조할 수 있도록 합니다.
+- **DATE**: `TZ="Asia/Seoul"` 설정을 통해 한국 시간에 맞춰 현재 날짜와 시간을 설정하고 `DATE` 변수에 저장합니다.
+- **ARTIFACT_NAME**: `BUILD_MODE`와 날짜 정보를 포함한 고유한 ZIP 파일 이름을 생성해 `ARTIFACT_NAME` 변수에 저장합니다. 이를 통해 파일 이름이 중복되지 않도록 합니다.
+- **echo**: 아티팩트 이름을 `GITHUB_ENV`와 `GITHUB_OUTPUT`에 저장하여 후속 스텝에서 참조할 수 있도록 합니다.
 
 ---
 
@@ -133,10 +135,10 @@ jobs:
 ```
 
 **설명**:
-- **mkdir -p apks**: APK 파일을 저장할 디렉터리를 생성합니다. `-p` 옵션은 디렉터리가 이미 존재할 경우에도 오류 없이 진행되도록 합니다.
+- **mkdir -p apks**: APK 파일을 저장할 디렉터리를 생성합니다. `-p` 옵션은 디렉터리가 이미 존재할 경우에도 오류 없이 진행됩니다.
 - **cp**: `cp` 명령어로 APK 파일을 `apks/` 디렉터리로 복사합니다.
-- **zip -j**: `zip` 명령어로 `apks/` 디렉터리 내의 모든 APK 파일을 압축합니다. `-j` 옵션은 디렉터리 구조를 포함하지 않고 파일만 압축합니다.
-- **echo**: ZIP 파일의 경로를 환경 변수로 저장하여 이후 스텝에서 참조할 수 있도록 합니다.
+- **zip -j**: `zip` 명령어를 통해 `apks/` 디렉터리 내의 모든 APK 파일을 압축하여 ZIP 파일을 생성합니다. `-j` 옵션을 통해 디렉터리 구조 없이 파일만 압축합니다.
+- **echo**: 생성된 ZIP 파일 경로를 환경 변수로 저장하여 후속 스텝에서 참조할 수 있도록 합니다.
 
 ---
 
@@ -174,6 +176,7 @@ zip_apks:
 **설명**:
 - **needs: build_apks**: `build_apks` 잡이 성공적으로 완료된 후에만 실행됩니다. `build_apks`에서 생성된 아티팩트를 기반으로 작업이 진행됩니다.
 - **runs-on**: 이 잡은 `ubuntu-latest` 환경에서 실행됩니다.
+- **permissions**: 아티팩트를 다운로드하고 업로드할 수 있는 권한을 명시적으로 설정해 보안을 강화합니다.
 
 ---
 
@@ -238,10 +241,12 @@ zip_apks:
 ```
 
 **설명**:
-- **DATE**: 한국 시간에 맞춰 현재 날짜와 시간을 가져와 파일 이름을 고유하게 만듭니다.
-- **find**: `apk_files` 디렉터리에서 APK 파일들을 검색하여 파일의 개수를 셉니다.
-- **zip**: APK 파일을 ZIP 파일로 다시 압축합니다.
-- **echo**: 생성된 ZIP 파일 경로와 이름을 출력하고, 환경 변수로 저장합니다.
+- **DATE**: `TZ="Asia/Seoul"` 설정을 통해 한국 시간에 맞춘 현재 날짜와 시간을 가져와 `DATE` 변수에 저장합니다.
+- **FILE_NAME**: `DATE` 변수를 사용해 고유한 ZIP 파일 이름을 생성하여 `FILE_NAME` 변수에 저장합니다.
+- **find**: `apk_files` 디렉터리에서 모든 `.apk` 파일을 찾고, `wc -l`을 통해 파일 개수를 `APK_COUNT` 변수에 저장합니다.
+- **if 조건문**: `APK_COUNT`가 0보다 크면 ZIP 파일을 생성하고, 그렇지 않으면 오류 메시지를 출력하며 스크립트를 종료합니다.
+- **zip -j**: `apk_files` 디렉터리 내의 모든 `.apk` 파일을 압축하여 ZIP 파일을 생성합니다. `-j` 옵션을 통해 디렉터리 구조 없이 파일만 포함합니다.
+- **echo**: 생성된 ZIP 파일 경로와 파일 이름을 환경 변수로 저장하여 후속 스텝에서 참조할 수 있게 합니다.
 
 ---
 
