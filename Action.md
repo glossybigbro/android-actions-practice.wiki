@@ -10,7 +10,7 @@
 
 이 Action은 **JDK와 Gradle**을 자동으로 설정해요. 빌드가 더 빠르고 안정적으로 실행될 수 있도록 설정해둔 내용이에요.
 
-- **[Setup JDK and Gradle](./Setup-JDK-and-Gradle)**: 설정 방법에 대한 내용은 여기를 참고하면 됩니다.
+- **[JDK 및 Gradle 설정](https://github.com/glossybigbro/android-actions-practice/wiki/JDK-및-Gradle-설정)**: 설정 방법에 대한 내용은 여기를 참고하면 됩니다.
 
 ---
 
