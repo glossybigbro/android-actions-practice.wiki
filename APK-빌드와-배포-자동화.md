@@ -72,7 +72,7 @@ jobs:
 
 ---
 
-## 2.4 APK 파일 경로 확인 및 저장 (Retrieve APK Paths)
+### 2.4 APK 파일 경로 확인 및 저장 (Retrieve APK Paths)
 ```yaml
 - name: Retrieve apk paths
   id: apk
