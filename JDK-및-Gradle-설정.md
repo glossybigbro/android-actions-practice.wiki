@@ -6,44 +6,6 @@
 
 ---
 
-## 전체 로직
-
-```yaml
-name: "Setup jdk and gradle"
-description: "Setup jdk and gradle with validation and caching."
-
-inputs:
-  java-version:
-    description: "Java version to use. Default is 17."
-    default: "17"
-
-runs:
-  using: "composite"
-  steps:
-    # 최신 버전의 JDK 설정
-    - name: Setup jdk ${{ inputs.java-version }}
-      uses: actions/setup-java@v4.4.0
-      with:
-        distribution: temurin
-        java-version: ${{ inputs.java-version }}
-
-    # Gradle 래퍼 유효성 검사 및 캐시 정리 포함한 Gradle 설정
-    - name: Setup gradle with wrapper validation and cache cleanup
-      uses: gradle/actions/setup-gradle@v3
-      with:
-        validate-wrappers: true
-        gradle-home-cache-cleanup: true
-
-    # CI용 Gradle 속성 설정
-    - name: Configure ci gradle properties
-      shell: bash
-      run: |
-        mkdir -p ~/.gradle
-        cp .github/ci-gradle.properties ~/.gradle/gradle.properties
-```
-
----
-
 ## 1. JDK 설정 (Setup Java)
 
 첫 번째 단계에서는 **JDK**를 자동으로 설정해요. JDK는 Java 프로젝트를 빌드하고 실행할 때 필수 도구라서, CI 환경에서도 정확히 설정해야 해요. 여기서는 `setup-java@v4.4.0` 액션을 사용해 JDK를 설치해요.
