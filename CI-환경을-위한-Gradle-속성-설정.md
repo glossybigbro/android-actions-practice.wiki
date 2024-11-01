@@ -3,7 +3,7 @@
 
 이 설정들은 **Setup JDK and Gradle** 액션의 일부로, CI 빌드 파이프라인에서 사용됩니다.
 
-이 설정들은 Gradle 빌드를 최적화하고, 안정적인 성능을 보장하는 데 중요한 역할을 합니다.
+Gradle 빌드를 최적화하고, 안정적인 성능을 보장하는 데 중요한 역할을 합니다.
 
 설정된 내용은 `ci-gradle.properties` 파일에 저장되며, 이 파일은 CI 환경에서 Gradle 설정을 불러와 빌드를 최적화합니다.
 
@@ -28,7 +28,7 @@ org.gradle.workers.max=2
 org.gradle.caching=true  # 캐시를 사용하려면 이 줄의 주석을 해제하고, 추가 설정이 필요합니다.
 ```
 
-#### 1.1 왜 사용하나요?
+#### 1.1 설정 이유
 
 - **`org.gradle.daemon=false`**: CI 환경에서는 매번 새로운 JVM 프로세스를 시작하는 것이 일반적입니다. 이 설정을 통해 빌드 과정에서 예측 가능한 성능을 유지할 수 있어요.
 - **`org.gradle.parallel=true`**: 여러 작업을 병렬로 처리하여 빌드 시간을 줄여주는 역할을 합니다.
@@ -38,7 +38,7 @@ org.gradle.caching=true  # 캐시를 사용하려면 이 줄의 주석을 해제
 
 ---
 
-### 2. Kotlin 컴파일러 설정 (CI 환경)
+### 2. Kotlin 컴파일러 설정
 
 ```properties
 # 증분 컴파일을 비활성화하고, 모든 코드를 다시 빌드해요.
@@ -51,7 +51,7 @@ kotlin.compiler.execution.strategy=in-process
 warningsAsErrors=true
 ```
 
-#### 2.1 왜 사용하나요?
+#### 2.1 설정 이유
 
 - **`kotlin.incremental=false`**: 증분 빌드를 끄고 전체 코드를 빌드하여 CI 환경에서 더 안정적인 결과를 얻을 수 있어요.
 - **`kotlin.compiler.execution.strategy=in-process`**: Kotlin 컴파일러가 Gradle과 같은 프로세스에서 실행되면 성능을 높입니다.
