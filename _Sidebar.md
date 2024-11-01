@@ -6,6 +6,7 @@
   - ### [APK 빌드와 배포 자동화](APK-빌드와-배포-자동화)
   - ### [PR 코멘트 트리거를 기반으로 APK 빌드 및 배포](PR-코멘트-트리거를-기반으로-APK-빌드-및-배포)
 - ### [Optimization](Optimization)
+  - ### [CI 환경을 위한 Gradle 속성 설정](https://github.com/glossybigbro/android-actions-practice/wiki/CI-환경을-위한-Gradle-속성-설정)
 - ### [Issues and Solutions](Issues-and-Solutions)
 - ### [Integrations](Integrations)
 - ### [Tips and Tricks](Tips-and-Tricks)
