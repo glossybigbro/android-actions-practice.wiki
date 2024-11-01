@@ -4,6 +4,7 @@
   - ### [JDK 및 Gradle 설정](JDK-및-Gradle-설정)
 - ### [Workflow](Workflow)
   - ### [APK 빌드와 배포 자동화](APK-빌드와-배포-자동화)
+  - ### [PR 코멘트 트리거를 기반으로 APK 빌드 및 배포](PR-코멘트-트리거를-기반으로-APK-빌드-및-배포)
 - ### [Optimization](Optimization)
 - ### [Issues and Solutions](Issues-and-Solutions)
 - ### [Integrations](Integrations)
