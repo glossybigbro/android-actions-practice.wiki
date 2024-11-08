@@ -31,7 +31,7 @@ jobs:
 ```
 
 **설명**:
-- **runs-on**: 워크플로우가 실행될 환경을 지정합니다. 여기서는 `ubuntu-latest` 환경에서 실행됩니다.
+- **runs-on**: 잡이 실행될 환경을 지정합니다. 여기서는 `ubuntu-latest` 환경에서 실행됩니다.
 - **strategy.matrix**: 매트릭스 전략을 사용해 `assembleRelease`와 `assembleDebug` 빌드를 병렬로 실행합니다. 이렇게 하면 빌드 시간을 단축할 수 있습니다.
 - **outputs**: 빌드 완료 후 각각의 APK 파일 이름을 외부에서 참조할 수 있도록 설정합니다. `release_artifact_name`과 `debug_artifact_name`은 다음 잡에서 참조됩니다.
 - **permissions**: 소스 코드를 체크아웃하고 빌드 결과를 업로드할 수 있는 권한을 명시적으로 설정해 보안을 강화합니다.
