@@ -27,6 +27,7 @@ jobs:
       COMMENT_BODY: ${{ github.event.comment.body }}
     outputs:
       gradle-commands: ${{ steps.determine-commands.outputs.result }}
+    steps:
 ```
 
 **설명**:
@@ -43,7 +44,6 @@ jobs:
 이 단계에서는 PR 코멘트에서 Gradle 명령어를 파싱하고 유효성을 검증합니다.
 
 ```yaml
-steps:
   - name: Parse and Validate Gradle Commands from PR Comment
     id: determine-commands
     run: |
