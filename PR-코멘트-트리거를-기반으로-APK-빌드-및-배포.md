@@ -13,6 +13,7 @@
 
 ---
 
+
 ## 2. parse-gradle-command 잡 (PR 코멘트에서 Gradle 명령어 파싱)
 
 이 잡은 PR 코멘트에서 Gradle 명령어를 파싱하고 명령어의 유효성을 검증합니다.
@@ -26,33 +27,48 @@ jobs:
       COMMENT_BODY: ${{ github.event.comment.body }}
     outputs:
       gradle-commands: ${{ steps.determine-commands.outputs.result }}
-    steps:
-      - name: Parse and Validate Gradle Commands from PR Comment
-        id: determine-commands
-        run: |
-          GRADLE_COMMANDS='{"gradle_command":[]}'
-          if echo "$COMMENT_BODY" | grep -iq "^/gradle all"; then
-            GRADLE_COMMANDS='{"gradle_command":[":app:assembleDebug",":app:assembleRelease"]}'
-          elif echo "$COMMENT_BODY" | grep -iq "^/gradle release"; then
-            GRADLE_COMMANDS='{"gradle_command":[":app:assembleRelease"]}'
-          elif echo "$COMMENT_BODY" | grep -iq "^/gradle debug"; then
-            GRADLE_COMMANDS='{"gradle_command":[":app:assembleDebug"]}'
-          else
-            echo "Error: Unsupported Gradle command. Use '/gradle all', '/gradle release', or '/gradle debug'." >> $GITHUB_OUTPUT
-            exit 1
-          fi
-          echo "result=$GRADLE_COMMANDS" >> $GITHUB_OUTPUT
 ```
 
 **설명**:
-- **if 조건**: PR에 코멘트가 추가된 경우, `/gradle`로 시작하는 코멘트를 감지하여 워크플로우를 트리거합니다.
-- **COMMENT_BODY**: PR 코멘트 내용을 가져와 파싱 및 검증에 사용합니다.
-- **steps.determine-commands**: 명령어가 `/gradle all`, `/gradle release`, 또는 `/gradle debug`로 시작하는지 검사하여 빌드할 명령어를 결정합니다. 유효하지 않은 명령어가 입력되면 오류 메시지를 출력하고 워크플로우를 종료합니다.
-  - **echo "$COMMENT_BODY" | grep -iq**:  `echo`로 코멘트 내용을 출력하고, `grep -iq`로 지정된 pattern이 포함되어 있는지 확인합니다. 여기서 `-i` 옵션은 대소문자 구분 없이 검색하도록 하고, `-q` 옵션은 매칭 여부만 확인해 화면 출력 없이 결과를 반환합니다.
-  - **GRADLE_COMMANDS**: 유효한 명령어에 따라 JSON 형식의 명령어 목록을 만들어 `GITHUB_OUTPUT`에 저장하여 이후 빌드 단계에서 사용할 수 있게 합니다.
+
+- **if 조건**: 이 잡은 PR에 코멘트가 추가된 경우, `/gradle`로 시작하는 코멘트를 감지하여 실행됩니다.
+- **runs-on**: 잡이 실행될 환경을 지정합니다. 여기서는 `ubuntu-latest` 환경에서 실행됩니다.
+- **env (환경 변수)**: `COMMENT_BODY`는 PR 코멘트 내용을 가져와 파싱 및 검증에 사용됩니다.
+- **outputs**: `gradle-commands` 출력은 파싱된 명령어 결과를 다음 잡에서 사용할 수 있도록 설정합니다.
 
 ---
 
+## 2.1 Parse and Validate Gradle Commands from PR Comment 스텝
+
+이 단계에서는 PR 코멘트에서 Gradle 명령어를 파싱하고 유효성을 검증합니다.
+
+```yaml
+steps:
+  - name: Parse and Validate Gradle Commands from PR Comment
+    id: determine-commands
+    run: |
+      GRADLE_COMMANDS='{"gradle_command":[]}'
+      if echo "$COMMENT_BODY" | grep -iq "^/gradle all"; then
+        GRADLE_COMMANDS='{"gradle_command":[":app:assembleDebug",":app:assembleRelease"]}'
+      elif echo "$COMMENT_BODY" | grep -iq "^/gradle release"; then
+        GRADLE_COMMANDS='{"gradle_command":[":app:assembleRelease"]}'
+      elif echo "$COMMENT_BODY" | grep -iq "^/gradle debug"; then
+        GRADLE_COMMANDS='{"gradle_command":[":app:assembleDebug"]}'
+      else
+        echo "Error: Unsupported Gradle command. Use '/gradle all', '/gradle release', or '/gradle debug'." >> $GITHUB_OUTPUT
+        exit 1
+      fi
+      echo "result=$GRADLE_COMMANDS" >> $GITHUB_OUTPUT
+```
+
+**설명**:
+
+- **id**: `determine-commands`로 설정하여 이 스텝의 출력을 참조할 수 있습니다.
+- **명령어 검증**: `if` 조건문을 통해 `/gradle all`, `/gradle release`, 또는 `/gradle debug`로 시작하는 명령어가 포함되었는지 검사하고, 해당하는 Gradle 빌드 명령어를 결정합니다.
+  - **echo "$COMMENT_BODY" | grep -iq**: `echo`로 코멘트 내용을 출력하고, `grep -iq`로 특정 명령어가 포함되어 있는지 확인합니다. `-i` 옵션은 대소문자를 구분하지 않고 검색하고, `-q` 옵션은 매칭 여부만 확인하여 화면 출력 없이 결과를 반환합니다.
+- **GRADLE_COMMANDS 설정**: 유효한 명령어에 따라 JSON 형식의 명령어 목록을 생성하여 `GITHUB_OUTPUT`에 저장, 이후 빌드 단계에서 사용할 수 있도록 합니다.
+
+---
 
 ## 3. build-apks 잡 (APK 빌드 및 업로드)
 
