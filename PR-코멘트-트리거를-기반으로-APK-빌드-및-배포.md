@@ -44,21 +44,21 @@ jobs:
 이 단계에서는 PR 코멘트에서 Gradle 명령어를 파싱하고 유효성을 검증합니다.
 
 ```yaml
-  - name: Parse and Validate Gradle Commands from PR Comment
-    id: determine-commands
-    run: |
-      GRADLE_COMMANDS='{"gradle_command":[]}'
-      if echo "$COMMENT_BODY" | grep -iq "^/gradle all"; then
-        GRADLE_COMMANDS='{"gradle_command":[":app:assembleDebug",":app:assembleRelease"]}'
-      elif echo "$COMMENT_BODY" | grep -iq "^/gradle release"; then
-        GRADLE_COMMANDS='{"gradle_command":[":app:assembleRelease"]}'
-      elif echo "$COMMENT_BODY" | grep -iq "^/gradle debug"; then
-        GRADLE_COMMANDS='{"gradle_command":[":app:assembleDebug"]}'
-      else
-        echo "Error: Unsupported Gradle command. Use '/gradle all', '/gradle release', or '/gradle debug'." >> $GITHUB_OUTPUT
-        exit 1
-      fi
-      echo "result=$GRADLE_COMMANDS" >> $GITHUB_OUTPUT
+- name: Parse and Validate Gradle Commands from PR Comment
+  id: determine-commands
+  run: |
+    GRADLE_COMMANDS='{"gradle_command":[]}'
+    if echo "$COMMENT_BODY" | grep -iq "^/gradle all"; then
+      GRADLE_COMMANDS='{"gradle_command":[":app:assembleDebug",":app:assembleRelease"]}'
+    elif echo "$COMMENT_BODY" | grep -iq "^/gradle release"; then
+      GRADLE_COMMANDS='{"gradle_command":[":app:assembleRelease"]}'
+    elif echo "$COMMENT_BODY" | grep -iq "^/gradle debug"; then
+      GRADLE_COMMANDS='{"gradle_command":[":app:assembleDebug"]}'
+    else
+      echo "Error: Unsupported Gradle command. Use '/gradle all', '/gradle release', or '/gradle debug'." >> $GITHUB_OUTPUT
+      exit 1
+    fi
+    echo "result=$GRADLE_COMMANDS" >> $GITHUB_OUTPUT
 ```
 
 **설명**:
