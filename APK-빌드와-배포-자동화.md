@@ -175,7 +175,7 @@ zip_apks:
 
 **설명**:
 - **needs: build_apks**: `build_apks` 잡이 성공적으로 완료된 후에만 실행됩니다. `build_apks`에서 생성된 아티팩트를 기반으로 작업이 진행됩니다.
-- **runs-on**: 이 잡은 `ubuntu-latest` 환경에서 실행됩니다.
+- **runs-on**: 잡이 실행될 환경을 지정합니다. 여기서는 `ubuntu-latest` 환경에서 실행됩니다.
 - **permissions**: 아티팩트를 다운로드하고 업로드할 수 있는 권한을 명시적으로 설정해 보안을 강화합니다.
 
 ---
