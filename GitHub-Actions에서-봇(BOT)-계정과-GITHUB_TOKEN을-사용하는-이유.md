@@ -1,5 +1,5 @@
 
-# **GitHub Actions에서 봇 계정과 `GITHUB_TOKEN`을 사용하는 이유**
+# **GitHub Actions에서 봇(BOT) 계정과 GITHUB_TOKEN을 사용하는 이유**
 
 GitHub Actions는 자동화된 작업을 할 때 개인 계정 대신 **봇 계정**을 사용하며, **`GITHUB_TOKEN`**을 통해 필요한 권한을 얻습니다. **왜 개인 계정 없이도 안전하게 작업할 수 있는지** 그 이유와 설정 방법을 알아보겠습니다.
 
