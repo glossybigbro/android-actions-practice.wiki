@@ -15,3 +15,4 @@
 - ### [Integrations](Integrations)
 - ### [Tips and Tricks](Tips-and-Tricks)
   - ### [Permissions 설정](Permissions-설정)
+  - ### [GitHub Actions에서 봇 계정과 GITHUB_TOKEN을 사용하는 이유](https://github.com/glossybigbro/android-actions-practice/wiki/GitHub-Actions에서-봇(BOT)-계정과-GITHUB_TOKEN을-사용하는-이유)
