@@ -8,6 +8,7 @@
   - ### [단일 마일스톤 생성 및 기한 설정](https://github.com/glossybigbro/android-actions-practice/wiki/단일-마일스톤-생성-및-기한-설정)
   - ### [마일스톤 생성 및 기한 설정](https://github.com/glossybigbro/android-actions-practice/wiki/마일스톤-생성-및-기한-설정)
   - ### [마일스톤 기한 알림](https://github.com/glossybigbro/android-actions-practice/wiki/마일스톤-기한-알림)
+  - ### [오래된 브랜치 및 태그 정리](https://github.com/glossybigbro/android-actions-practice/wiki/오래된-브랜치-및-태그-정리)
 - ### [Optimization](Optimization)
   - ### [CI 환경을 위한 Gradle 속성 설정](https://github.com/glossybigbro/android-actions-practice/wiki/CI-환경을-위한-Gradle-속성-설정)
 - ### [Issues and Solutions](Issues-and-Solutions)
