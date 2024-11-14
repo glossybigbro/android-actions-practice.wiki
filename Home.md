@@ -1,14 +1,3 @@
-<p align="center">
-🌐 Select Language: 
-  <a href="Home">🇰🇷 한국어</a> |
-  <a href="Home-(English)">🇺🇸 English</a> 
-  <!-- <a href="Home-(Deutsch)">🇩🇪 Deutsch</a> | 
-  <a href="Home-(Español)">🇪🇸 Español</a> | 
-  <a href="Home-(Français)">🇫🇷 Français</a> | 
-  <a href="Home-(日本語)">🇯🇵 日本語</a> | 
-  <a href="Home-(中文)">🇨🇳 中文</a> -->
-</p>
-
 # 홈 페이지
 
 안녕하세요! 
