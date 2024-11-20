@@ -9,6 +9,7 @@
   - ### [마일스톤 생성 및 기한 설정](마일스톤-생성-및-기한-설정)
   - ### [마일스톤 기한 알림](마일스톤-기한-알림)
   - ### [오래된 브랜치 및 태그 정리](오래된-브랜치-및-태그-정리)
+  - ### [Gradle Develocity를 활용한 Build Scan 자동 생성](Gradle-Develocity를-활용한-Build-Scan-자동-생성)
 - ### [Optimization](Optimization)
   - ### [CI 환경을 위한 Gradle 속성 설정](CI-환경을-위한-Gradle-속성-설정)
 - ### [Issues and Solutions](Issues-and-Solutions)
