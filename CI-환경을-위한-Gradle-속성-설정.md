@@ -108,4 +108,4 @@ CI 환경에서 CPU 코어 수를 기반으로 `org.gradle.workers.max`를 동�
 
 ---
 
-이 문서를 통해 CI 빌드 환경에서 Gradle 속성 설정을 효과적으로 구성할 수 있습니다. 자세한 내용은 [Setup JDK and Gradle](https://github.com/glossybigbro/android-actions-practice/wiki/Setup-JDK-and-Gradle)에서 확인하세요. 😊
+이 문서를 통해 CI 빌드 환경에서 Gradle 속성 설정을 효과적으로 구성할 수 있습니다. 자세한 내용은 [Setup JDK and Gradle](Setup-JDK-and-Gradle)에서 확인하세요. 😊
