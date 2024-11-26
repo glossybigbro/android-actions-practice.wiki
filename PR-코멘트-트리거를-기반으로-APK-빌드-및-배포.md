@@ -27,7 +27,6 @@ jobs:
       COMMENT_BODY: ${{ github.event.comment.body }}
     outputs:
       gradle-commands: ${{ steps.determine-commands.outputs.result }}
-    steps:
 ```
 
 **설명**:
