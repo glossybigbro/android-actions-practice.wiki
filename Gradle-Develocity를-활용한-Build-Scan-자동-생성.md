@@ -136,8 +136,9 @@ jobs:
 
 **설명**:
 
-- **runs-on**: 잡이 실행될 환경은 `ubuntu-latest`로 설정됩니다.
-- **permissions**: 소스 코드를 읽기 위해 `contents: read` 권한을 부여합니다.
+- **`runs-on`**: 잡이 실행될 환경을 지정합니다. 여기서는 `ubuntu-latest` 환경에서 실행됩니다.
+- **`permissions`**: 작업 실행에 필요한 권한을 명시하여 보안을 강화합니다.  
+  - **`contents: read`**: 소스 코드 체크아웃 권한을 제공합니다.
 
 ---
 
@@ -186,10 +187,12 @@ Gradle 빌드를 위해 Java 환경을 설정합니다.
 
 **설명**:
 
-- **Build Scan 생성**: `./gradlew build --scan` 명령어를 실행하여 Build Scan을 생성합니다.
-- **URL 추출**: Gradle 출력 로그에서 Build Scan URL을 추출합니다.
-- **에러 처리**: URL이 추출되지 않으면 에러 메시지를 출력하고 워크플로우를 실패시킵니다.
-- **Summary 작성**: 추출한 URL을 `GITHUB_STEP_SUMMARY`에 작성하여 GitHub Actions UI에서 쉽게 확인할 수 있도록 합니다.
+- **`run:`**: 아래의 명령어를 실행하여 Gradle 빌드를 수행하고, Build Scan URL을 추출합니다.
+  - **`OUTPUT=$(./gradlew build --scan)`**: Gradle 빌드를 실행하고 `--scan` 옵션을 사용하여 Build Scan을 생성합니다. 빌드 결과가 `OUTPUT` 변수에 저장됩니다.
+  - **`SCAN_URL=$(echo "$OUTPUT" | grep -o "https://gradle.com/s/.*")`**: 빌드 결과에서 Build Scan URL을 추출합니다. `grep` 명령어를 사용하여 Gradle 서버에서 제공하는 URL을 추출합니다.
+  - **`if [ -z "$SCAN_URL" ]; then ...`**: 만약 Build Scan URL이 추출되지 않으면, 에러 메시지를 출력하고 워크플로우를 종료합니다.
+  - **`echo "### Build Scan Result" >> $GITHUB_STEP_SUMMARY`**: `GITHUB_STEP_SUMMARY`에 Build Scan 결과를 기록합니다.
+  - **`echo "- [Build Scan URL]($SCAN_URL)" >> $GITHUB_STEP_SUMMARY`**: 추출된 Build Scan URL을 Step Summary에 마크다운 형식으로 추가하여, 결과를 GitHub Actions UI에서 확인할 수 있도록 합니다.
 
 ---
 
