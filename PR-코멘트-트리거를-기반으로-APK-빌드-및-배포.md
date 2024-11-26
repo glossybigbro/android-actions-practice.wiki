@@ -91,7 +91,10 @@ build-apks:
 - **needs**: `parse-gradle-command` 잡이 성공적으로 완료된 후에 실행됩니다.
 - **runs-on**: 잡이 실행될 환경을 지정합니다. 여기서는 `ubuntu-latest` 환경에서 실행됩니다.
 - **strategy.matrix**: `parse-gradle-command` 잡에서 파싱된 JSON 데이터를 `fromJson` 함수로 변환하여, `assembleDebug` 또는 `assembleRelease` 명령을 실행합니다.
-- **permissions**: 필요한 권한을 명시하여 보안을 강화하고, 소스 코드 체크아웃, 아티팩트 업로드, PR에 코멘트 작성이 가능하게 설정합니다.
+- **`permissions`**: 작업 실행에 필요한 권한을 명시하여 보안을 강화합니다.  
+  - **`contents: read`**: 소스 코드 체크아웃을 수행할 수 있습니다.  
+  - **`actions: write`**: 테스트 결과와 같은 아티팩트를 업로드할 수 있습니다.  
+  - **`pull-requests: write`**: PR에 코멘트를 작성하거나 상태를 업데이트할 수 있습니다.
 
 ---
 
