@@ -150,7 +150,7 @@ jobs:
 
 **설명**:
 
-- **actions/checkout**: 소스 코드를 현재 런너 환경에 다운로드하여 이후 작업을 수행할 수 있도록 준비합니다.
+- **actions/checkout@v4.2.0**: 프로젝트 소스 코드를 현재 빌드 환경으로 가져옵니다. 이렇게 하면 이후 단계에서 소스 코드에 접근하여 빌드 작업을 수행할 수 있습니다.
 
 ---
 
@@ -165,7 +165,7 @@ Gradle 빌드를 위해 Java 환경을 설정합니다.
 
 **설명**:
 
-- 커스텀 액션 `setup-java`를 사용하여 필요한 Java 버전과 환경 변수를 설정합니다.
+- **./.github/actions/setup-java**: 이 커스텀 액션은 Android 빌드를 위한 JDK(Java Development Kit) 환경을 설정합니다. Gradle 빌드를 수행하는 데 필요한 Java 버전이 준비되며, JDK 설정 문제를 방지할 수 있습니다. 자세한 설정 내용은 [JDK 및 Gradle 설정](https://github.com/glossybigbro/android-actions-practice/wiki/JDK-%EB%B0%8F-Gradle-%EC%84%A4%EC%A0%95) 페이지에서 확인할 수 있습니다.
 
 ---
 
