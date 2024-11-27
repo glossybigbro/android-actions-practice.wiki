@@ -18,3 +18,4 @@
 - ### [Tips and Tricks](Tips-and-Tricks)
   - ### [Permissions 설정](Permissions-설정)
   - ### [GitHub Actions에서 봇 계정과 GITHUB_TOKEN을 사용하는 이유](GitHub-Actions에서-봇(BOT)-계정과-GITHUB_TOKEN을-사용하는-이유)
+  - ### [GitHub Actions에서 동시성 제어가 필요한 이유](GitHub-Actions에서-동시성-제어가-필요한-이유)
