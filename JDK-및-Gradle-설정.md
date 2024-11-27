@@ -61,6 +61,8 @@
 - **`mkdir -p ~/.gradle`**: Gradle 설정 파일을 저장할 디렉토리를 만들어줘요.
 - **`cp .github/ci-gradle.properties ~/.gradle/gradle.properties`**: CI 환경에서도 Gradle 설정 파일을 사용하도록 복사해요.
 
+> **더 알아보기**: CI 환경을 위한 Gradle 속성 설정에 대한 자세한 내용은 [CI 환경을 위한 Gradle 속성 설정](CI-환경을-위한-Gradle-속성-설정)에서 확인할 수 있습니다.
+
 ### 왜 `shell: bash`가 필요한가요?
 일반적인 GitHub Actions에서는 run 명령어가 기본적으로 bash 셸에서 실행되기 때문에 셸을 따로 지정할 필요가 없어요. 하지만 Composite Actions는 기본적으로 셸을 제공하지 않아요. 그래서 run 명령어를 사용할 때 **반드시 shell: bash**를 명시적으로 지정해줘야 해요. 이렇게 해야 명령어가 일관된 환경에서 실행되고, 운영체제에 따라 달라지는 동작을 방지할 수 있어요.
 
