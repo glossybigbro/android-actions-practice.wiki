@@ -36,7 +36,7 @@ Gradle의 `--profile` 옵션은 HTML 형식의 빌드 보고서를 생성해 태
 
 ---
 
-### 활용 팁
+## 활용 팁
 
 - 로컬 분석: `./gradlew build --profile`  
 - 협업 및 CI/CD: `./gradlew build --scan`  
