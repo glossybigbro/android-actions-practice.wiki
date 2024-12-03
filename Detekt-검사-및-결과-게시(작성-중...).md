@@ -156,6 +156,7 @@ jobs:
 - **`actions/upload-artifact@v4`**: GitHub에서 제공하는 액션으로, 이벤트 데이터를 아티팩트로 업로드합니다.
 - **`name: pr`**: 업로드된 아티팩트의 이름을 `pr`로 설정합니다.
 - **`path: pr/`**: 업로드할 이벤트 데이터의 경로를 지정합니다.
+- **`if-no-files-found: warn`**: 테스트 결과 파일이 없을 경우 경고 메시지를 출력하지만, 워크플로우는 중단되지 않고 계속 실행됩니다.
 
 > **Tip**: 더 많은 옵션과 사용법은 [Actions Upload Artifact 공식 문서](https://github.com/actions/upload-artifact)에서 확인할 수 있습니다.
 
@@ -227,8 +228,12 @@ jobs:
 
 **설명**:
 
-- **`dawidd6/action-download-artifact@v6`**: GitHub에서 제공하는 액션으로, 이전 워크플로우에서 저장된 데이터를 다운로드합니다.
-- **`name: pr`**: 다운로드할 아티팩트 이름을 지정합니다.
+- **\`uses: dawidd6/action-download-artifact@v6\`**: GitHub에서 제공하는 액션으로, 이전 워크플로우에서 업로드된 아티팩트를 다운로드합니다.
+- **\`workflow: CI - Detekt\`**: 아티팩트를 다운로드할 워크플로우의 이름을 지정합니다. 여기서는 **\`CI - Detekt\`** 워크플로우에서 업로드한 아티팩트를 다운로드합니다.
+- **\`name: pr\`**: 다운로드할 아티팩트의 이름을 \`pr\`로 설정합니다. 이는 업로드 시 설정한 이름과 동일해야 합니다.
+- **\`run_id: ${{ github.event.workflow_run.id }}\`**: 다운로드할 아티팩트가 포함된 워크플로우 실행의 고유 ID를 지정합니다. 이를 통해 특정 실행에 속하는 아티팩트를 정확히 다운로드합니다.
+- **\`path: artifacts/pr\`**: 다운로드한 아티팩트를 저장할 경로를 지정합니다. 이 경로 아래에 파일들이 저장됩니다.
+- **\`if_no_artifact_found: fail\`**: 지정된 이름과 경로로 아티팩트를 찾을 수 없는 경우, 워크플로우가 실패하도록 설정합니다.
 
 > **Tip**: 더 많은 옵션과 사용법은 [Action Download Artifact 공식 문서](https://github.com/dawidd6/action-download-artifact)에서 확인할 수 있습니다.
 
@@ -249,10 +254,14 @@ jobs:
 
 **설명**:
 
-- **`find`**: PR 이벤트 데이터가 포함된 JSON 파일의 경로를 확인합니다.
-- **`echo`**: 검증된 데이터 경로를 환경 변수에 저장합니다.
+- **\`run:\`**: 아래 명령어를 실행하여 PR 이벤트 데이터를 검증합니다.
+  - **\`find artifacts/pr -name "event.json"\`**: \`find\` 명령어를 사용하여 \`artifacts/pr\` 디렉토리 내에서 \`event.json\` 파일을 검색하고, 그 결과를 \`EVENT_JSON_PATH\` 변수에 저장합니다.
+  - **\`if [ -z "$EVENT_JSON_PATH" ]; then ...\`**: \`EVENT_JSON_PATH\` 변수가 비어있으면, 즉 파일이 존재하지 않으면 오류 메시지를 출력하고 워크플로우를 종료합니다.
+    - **\`echo "Error: event.json not found in artifacts/pr"\`**: 이벤트 데이터 파일이 없다는 오류 메시지를 출력합니다.
+    - **\`exit 1\`**: 오류 발생 시, 워크플로우를 종료합니다.
+  - **\`echo "event_json_path=$EVENT_JSON_PATH" >> $GITHUB_ENV\`**: 검증된 데이터 경로를 GitHub Actions 환경 변수에 저장하여 후속 작업에서 사용할 수 있도록 합니다.
 
-> **Tip**: `find` 명령어에 대한 자세한 내용은 [Linux find Command 공식 문서](https://man7.org/linux/man-pages/man1/find.1.html)에서 확인할 수 있습니다.
+> **Tip**: \`find\` 명령어에 대한 더 많은 정보는 [Linux find Command 공식 문서](https://man7.org/linux/man-pages/man1/find.1.html)에서 확인할 수 있습니다.
 
 ---
 
@@ -265,7 +274,7 @@ jobs:
     github-token: ${{ secrets.GITHUB_TOKEN }}
     script: |
       await github.rest.issues.createComment({
-        issue_number: ${{ steps.pr.outputs.number }},
+        issue_number: ${{ github.event.workflow_run.pull_requests[0].number }},
         owner: context.repo.owner,
         repo: context.repo.repo,
         body: `
@@ -280,7 +289,11 @@ jobs:
 
 **설명**:
 
-- **`actions/github-script@v7`**: GitHub API를 사용하여 PR에 코멘트를 작성합니다.
-- **`body`**: Detekt 실패 메시지를 전달하고, 해결 방법을 안내합니다.
+- **\`uses: actions/github-script@v7\`**: GitHub Actions에서 제공하는 스크립트 액션으로, GitHub API를 통해 PR에 코멘트를 작성합니다.
+- **\`github-token: ${{ secrets.GITHUB_TOKEN }}\`**: GitHub API 호출에 필요한 인증 토큰을 지정합니다.
+- **\`script:\`**: 아래 JavaScript 코드를 실행하여 API 호출을 수행합니다.
+  - **\`await github.rest.issues.createComment({...})\`**: \`issues.createComment\` API를 호출하여 지정된 PR에 코멘트를 작성합니다.
+    - **\`issue_number: ${{ github.event.workflow_run.pull_requests[0].number }}\`**: 코멘트를 작성할 PR 번호를 지정합니다. 이벤트의 PR 정보에서 가져옵니다.
+    - **\`body:\`**: 코멘트 내용입니다. Detekt 실패 메시지와 수정 명령어를 포함합니다.
 
-> **Tip**: GitHub REST API에 대한 더 많은 정보는 [GitHub REST API 공식 문서](https://docs.github.com/en/rest)에서 확인할 수 있습니다.
+> **Tip**: GitHub REST API의 \`issues.createComment\` 메서드에 대한 더 많은 정보는 [GitHub REST API 공식 문서](https://docs.github.com/en/rest/issues/comments#create-an-issue-comment)에서 확인할 수 있습니다.
