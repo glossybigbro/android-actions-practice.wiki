@@ -11,6 +11,7 @@
   - ### [오래된 브랜치 및 태그 정리](오래된-브랜치-및-태그-정리)
   - ### [Gradle Develocity를 활용한 Build Scan 자동 생성](Gradle-Develocity를-활용한-Build-Scan-자동-생성)
   - ### [유닛 테스트 실행 및 결과 게시](유닛-테스트-실행-및-결과-게시)
+  - ### [Detekt 검사 및 실패 결과 PR 코멘트 게시](Detekt-검사-및-실패-결과-PR-코멘트-게시)
 - ### [Optimization](Optimization)
   - ### [CI 환경을 위한 Gradle 속성 설정](CI-환경을-위한-Gradle-속성-설정)
 - ### [Issues and Solutions](Issues-and-Solutions)
