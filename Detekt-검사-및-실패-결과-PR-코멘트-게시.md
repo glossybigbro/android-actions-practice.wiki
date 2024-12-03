@@ -1,11 +1,11 @@
 
-# **Detekt 검사 및 결과 게시**
+# **Detekt 검사 및 실패 결과 PR 코멘트 게시**
 
-이 GitHub Actions 워크플로우는 **Pull Request(PR)** 이벤트에서 **Detekt 검사를 실행**하고, **결과를 PR에 게시**하는 과정을 자동화합니다.
+이 GitHub Actions 워크플로우는 **Pull Request(PR)** 이벤트에서 **Detekt 검사를 실행**하고, 검사 실패 시 **결과를 PR에 코멘트**로 게시하는 과정을 자동화합니다.
 
 이 워크플로우는 두 단계로 구성됩니다:
 1. **Detekt 검사 실행** (`detekt.yml`): PR 생성 또는 동기화 시 Detekt 검사를 실행하고, 실패 시 관련 데이터를 저장합니다.
-2. **결과 게시** (`detekt-comment.yml`): 실행 결과를 다운로드하고 검증한 후, PR에 분석 결과를 게시합니다.
+2. **실패 결과 게시** (`detekt-comment.yml`): 실행 실패 결과를 다운로드하고 검증한 후, PR에 분석 결과를 코멘트로 게시합니다.
 
 ---
 
@@ -70,7 +70,9 @@ jobs:
   - **`contents: read`**: 소스 코드 체크아웃 권한을 제공합니다.
   - **`actions: write`**: 실패 시 아티팩트를 업로드할 수 있도록 설정합니다.
 
-> **Tip**: 지원되는 실행 환경 목록은 [GitHub-hosted runners 공식 문서](https://docs.github.com/en/actions/using-github-hosted-runners/about-github-hosted-runners)에서 확인할 수 있습니다.
+> **Tip**:
+> - \`runs-on\` 필드에 대한 자세한 내용은 [GitHub-hosted runners 공식 문서](https://docs.github.com/en/actions/using-github-hosted-runners/about-github-hosted-runners)를 참조하세요.
+> - \`permissions\` 필드와 관련된 권한 설정의 자세한 내용은 [GitHub Actions의 GITHUB_TOKEN 권한 제어](https://docs.github.com/en/actions/security-guides/automatic-token-authentication#permissions-for-the-github_token)를 참조하세요.
 
 ---
 
@@ -134,7 +136,10 @@ jobs:
 - **`mkdir -p ./pr`**: PR 이벤트 데이터를 저장할 디렉토리를 생성합니다.
 - **`echo '${{ toJson(github.event) }}' > ./pr/event.json`**: GitHub 이벤트 데이터를 JSON 형식으로 저장합니다.
 
-> **Tip**: 이벤트 데이터 구조는 [GitHub Event Payloads 공식 문서](https://docs.github.com/en/webhooks-and-events/webhooks/webhook-events-and-payloads)에서 확인할 수 있습니다.
+> **Tip**:
+> - `github.event` 객체의 구조와 내용에 대한 자세한 정보는 [GitHub Actions의 `github` 컨텍스트 공식 문서](https://docs.github.com/en/actions/learn-github-actions/contexts#github-context)를 참조하세요.
+> - 다양한 GitHub 이벤트와 그 페이로드에 대한 상세 내용은 [웹후크 이벤트 및 페이로드](https://docs.github.com/ko/webhooks/webhook-events-and-payloads)에서 확인할 수 있습니다.
+
 
 ---
 
@@ -162,7 +167,7 @@ jobs:
 
 ---
 
-## **2. 결과 게시 (detekt-comment.yml)**
+## **2. 실패 결과 게시 (detekt-comment.yml)**
 
 이 단계에서는 이전 워크플로우에서 저장된 데이터를 다운로드하고, 실패한 Detekt 검사 결과를 PR에 게시합니다.
 
@@ -206,7 +211,9 @@ jobs:
   - **`actions: read`**: 이전 워크플로우의 데이터를 다운로드할 권한입니다.
   - **`pull-requests: write`**: PR에 코멘트를 작성할 권한입니다.
 
-> **Tip**: 지원되는 권한 목록은 [Workflow permissions 공식 문서](https://docs.github.com/en/actions/security-guides/automatic-token-authentication#permissions-for-the-github_token)에서 확인할 수 있습니다.
+> **Tip**:
+> - \`runs-on\` 필드에 대한 자세한 내용은 [GitHub-hosted runners 공식 문서](https://docs.github.com/en/actions/using-github-hosted-runners/about-github-hosted-runners)를 참조하세요.
+> - \`permissions\` 필드와 관련된 권한 설정의 자세한 내용은 [GitHub Actions의 GITHUB_TOKEN 권한 제어](https://docs.github.com/en/actions/security-guides/automatic-token-authentication#permissions-for-the-github_token)를 참조하세요.
 
 ---
 
@@ -261,7 +268,9 @@ jobs:
     - **\`exit 1\`**: 오류 발생 시, 워크플로우를 종료합니다.
   - **\`echo "event_json_path=$EVENT_JSON_PATH" >> $GITHUB_ENV\`**: 검증된 데이터 경로를 GitHub Actions 환경 변수에 저장하여 후속 작업에서 사용할 수 있도록 합니다.
 
-> **Tip**: \`find\` 명령어에 대한 더 많은 정보는 [Linux find Command 공식 문서](https://man7.org/linux/man-pages/man1/find.1.html)에서 확인할 수 있습니다.
+> **Tip**:
+> - `find` 명령어에 대한 자세한 내용은 [Linux find Command 공식 문서](https://www.man7.org/linux/man-pages/man1/find.1.html)를 참조하세요.
+> - GitHub Actions에서 `GITHUB_ENV` 파일을 사용하여 환경 변수를 설정하는 방법은 [GitHub Actions의 환경 변수 설정 공식 문서](https://docs.github.com/en/actions/using-workflows/workflow-commands-for-github-actions#setting-an-environment-variable)를 확인하세요.
 
 ---
 
