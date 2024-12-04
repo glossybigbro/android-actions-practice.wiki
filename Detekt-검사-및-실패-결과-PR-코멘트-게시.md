@@ -7,13 +7,13 @@
 
 ---
 
-## **1. Detekt 검사 실행 (detekt.yml)**
+# **1. Detekt 검사 실행 (detekt.yml)**
 
 이 단계에서는 PR 생성 및 동기화 시 Detekt 검사를 실행하고, 실패 시 관련 데이터를 저장합니다.
 
 ---
 
-### **1.1 트리거 정의**
+## **1.1 트리거 정의**
 
 ```yaml
 on:
@@ -31,7 +31,7 @@ on:
 
 ---
 
-### **1.2 동시성 관리**
+## **1.2 동시성 관리**
 
 ```yaml
 concurrency:
@@ -47,10 +47,9 @@ concurrency:
 
 > **Tip**: 동시성 관리에 대한 자세한 내용은 [GitHub Actions 공식 문서](https://docs.github.com/en/actions/learn-github-actions/workflow-syntax-for-github-actions#concurrency)에서 확인할 수 있습니다.
 
-
 ---
 
-### **1.3 작업 정의**
+## **1.3 작업 정의**
 
 ```yaml
 jobs:
@@ -74,9 +73,9 @@ jobs:
 
 ---
 
-### **1.4 단계별 실행**
+## **1.4 단계별 실행**
 
-#### 1. 소스 코드 체크아웃
+### 1. 소스 코드 체크아웃
 
 ```yaml
 - name: Checkout Code
@@ -91,7 +90,7 @@ jobs:
 
 ---
 
-#### 2. Java 환경 설정
+### 2. Java 환경 설정
 
 ```yaml
 - name: Set Up Java Environment
@@ -102,7 +101,7 @@ jobs:
 
 - **./.github/actions/setup-java**: 이 커스텀 액션은 Android 빌드를 위한 JDK(Java Development Kit) 환경을 설정합니다. Gradle 빌드를 수행하는 데 필요한 Java 버전이 준비되며, JDK 설정 문제를 방지할 수 있습니다. 자세한 설정 내용은 [JDK 및 Gradle 설정](https://github.com/glossybigbro/android-actions-practice/wiki/JDK-%EB%B0%8F-Gradle-%EC%84%A4%EC%A0%95) 페이지에서 확인할 수 있습니다.
 
-#### 3. Detekt 실행
+### 3. Detekt 실행
 
 ```yaml
 - name: Run Detekt
@@ -118,7 +117,7 @@ jobs:
 
 ---
 
-#### 4. PR 이벤트 데이터 저장
+### 4. PR 이벤트 데이터 저장
 
 ```yaml
 - name: Save PR Event
@@ -138,10 +137,9 @@ jobs:
 > - `github.event` 객체의 구조와 내용에 대한 자세한 정보는 [GitHub Actions의 `github` 컨텍스트 공식 문서](https://docs.github.com/en/actions/learn-github-actions/contexts#github-context)를 참조하세요.
 > - 다양한 GitHub 이벤트와 그 페이로드에 대한 상세 내용은 [웹후크 이벤트 및 페이로드](https://docs.github.com/ko/webhooks/webhook-events-and-payloads)에서 확인할 수 있습니다.
 
-
 ---
 
-#### 5. PR 이벤트 데이터 업로드
+### 5. PR 이벤트 데이터 업로드
 
 ```yaml
 - name: Upload PR Event Artifact
@@ -165,13 +163,13 @@ jobs:
 
 ---
 
-## **2. 실패 결과 게시 (detekt-comment.yml)**
+# **2. 실패 결과 게시 (detekt-comment.yml)**
 
 이 단계에서는 이전 워크플로우에서 저장된 데이터를 다운로드하고, 실패한 Detekt 검사 결과를 PR에 게시합니다.
 
 ---
 
-### **2.1 트리거 정의**
+## **2.1 트리거 정의**
 
 ```yaml
 on:
@@ -187,10 +185,9 @@ on:
 
 > **Tip**: `workflow_run` 이벤트에 대한 더 많은 정보는 [GitHub Workflow Syntax 공식 문서](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#workflow_run)에서 확인할 수 있습니다.
 
-
 ---
 
-### **2.2 작업 정의**
+## **2.2 작업 정의**
 
 ```yaml
 jobs:
@@ -216,7 +213,7 @@ jobs:
 
 ---
 
-### **2.3 단계별 실행**
+## **2.3 단계별 실행**
 
 #### 1. PR 이벤트 데이터 다운로드
 
@@ -245,7 +242,7 @@ jobs:
 
 ---
 
-#### 2. PR 이벤트 데이터 검증
+### 2. PR 이벤트 데이터 검증
 
 ```yaml
 - name: Validate PR Event Artifact
@@ -273,7 +270,7 @@ jobs:
 
 ---
 
-#### 3. PR에 코멘트 작성
+### 3. PR에 코멘트 작성
 
 ```yaml
 - name: Post Comment on PR
