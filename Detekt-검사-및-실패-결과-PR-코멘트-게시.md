@@ -1,7 +1,5 @@
 
-# **Detekt 검사 및 실패 결과 PR 코멘트 게시**
-
-이 GitHub Actions 워크플로우는 **Pull Request(PR)** 이벤트에서 **Detekt 검사를 실행**하고, 검사 실패 시 **결과를 PR에 코멘트**로 게시하는 과정을 자동화합니다.
+# 이 GitHub Actions 워크플로우는 **Pull Request(PR)** 이벤트에서 **Detekt 검사를 실행**하고, 검사 실패 시 **결과를 PR에 코멘트**로 게시하는 과정을 자동화합니다.
 
 이 워크플로우는 두 단계로 구성됩니다:
 1. **Detekt 검사 실행** (`detekt.yml`): PR 생성 또는 동기화 시 Detekt 검사를 실행하고, 실패 시 관련 데이터를 저장합니다.
