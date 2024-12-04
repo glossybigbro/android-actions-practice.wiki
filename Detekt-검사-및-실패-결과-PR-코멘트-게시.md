@@ -215,7 +215,7 @@ jobs:
 
 ## **2.3 단계별 실행**
 
-#### 1. PR 이벤트 데이터 다운로드
+### 1. PR 이벤트 데이터 다운로드
 
 ```yaml
 - name: Download PR Event Artifact
