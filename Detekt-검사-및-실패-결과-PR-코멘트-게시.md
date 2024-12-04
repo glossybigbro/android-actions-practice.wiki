@@ -207,6 +207,7 @@ jobs:
 **설명**:
 
 - **`runs-on`**: 작업이 실행될 환경을 설정합니다. 여기서는 `ubuntu-latest`를 사용합니다.
+- **`if: github.event.workflow_run.conclusion == 'failure'`**: 이전 워크플로우 실행 결과가 실패(`failure`)일 때만 작업을 실행합니다.
 - **`permissions`**:
   - **`actions: read`**: 이전 워크플로우의 데이터를 다운로드할 권한입니다.
   - **`pull-requests: write`**: PR에 코멘트를 작성할 권한입니다.
